@@ -3,59 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CNN Landscape Analysis</title>
+    <title>CNN Mission Control</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>CNN: Visual Architecture</h1>
-            <p>Simulasi bagaimana AI mengekstrak fitur dari gambar pemandangan secara hierarkis.</p>
-        </div>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
 
-        <div class="vis-container">
-            <!-- Stage 1: Raw Input -->
-            <div class="node-group">
-                <div class="display-box" id="box-0"><span class="icon">🖼️</span></div>
-                <div class="label">Input Image</div>
-            </div>
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">CNN Mission Control</p>
+            <h1>Mesin penglihatan yang membaca pola, bukan sekadar warna</h1>
+            <p class="hero-copy">Konsep ini dibuat seperti pusat kendali AI: gambar diunggah, sinyal visual dipindai, fitur bergerak melalui lapisan CNN, lalu hasil prediksi muncul dari ciri gambar yang benar-benar dianalisis.</p>
+        </section>
 
-            <div class="path" id="path-0"></div>
-
-            <!-- Stage 2: Low-Level (Edges) -->
-            <div class="node-group">
-                <div class="display-box" id="box-1">
-                    <div class="pattern edges"></div>
+        <section class="layout">
+            <div class="visual-shell">
+                <div class="scene-panel">
+                    <div class="scanner-ring ring-one"></div>
+                    <div class="scanner-ring ring-two"></div>
+                    <div class="display-box input-box" id="box-0">
+                        <div class="image-grid"></div>
+                        <img class="preview-image" id="previewImage" alt="Preview gambar input">
+                        <span class="box-caption" id="inputCaption">Belum ada gambar</span>
+                    </div>
+                    <div class="scene-footer">
+                        <div>
+                            <p class="kicker">Input channel</p>
+                            <h2 id="sceneTitle">Siap menerima citra</h2>
+                        </div>
+                        <div class="signal-pill" id="signalPill">Idle</div>
+                    </div>
                 </div>
-                <div class="label">Layer 1: Edges</div>
-            </div>
 
-            <div class="path" id="path-1"></div>
-
-            <!-- Stage 3: Mid-Level (Shapes) -->
-            <div class="node-group">
-                <div class="display-box" id="box-2">
-                    <div class="pattern shapes"></div>
+                <div class="stage-board">
+                    <div class="stage-card active" id="stage-0">
+                        <span class="stage-index">01</span>
+                        <h3>Input</h3>
+                        <p>Menangkap citra dan menyiapkan matriks piksel.</p>
+                    </div>
+                    <div class="stage-card" id="stage-1">
+                        <span class="stage-index">02</span>
+                        <h3>Convolution</h3>
+                        <p>Filter menelusuri tepi, garis, dan tekstur.</p>
+                    </div>
+                    <div class="stage-card" id="stage-2">
+                        <span class="stage-index">03</span>
+                        <h3>Activation</h3>
+                        <p>Polanya dipertegas dan detail penting disorot.</p>
+                    </div>
+                    <div class="stage-card" id="stage-3">
+                        <span class="stage-index">04</span>
+                        <h3>Pooling</h3>
+                        <p>Informasi diringkas agar lebih efisien dibaca model.</p>
+                    </div>
                 </div>
-                <div class="label">Layer 2: Shapes</div>
             </div>
 
-            <div class="path" id="path-2"></div>
-
-            <!-- Stage 4: High-Level (Object) -->
-            <div class="node-group">
-                <div class="display-box result" id="box-3">
-                    <div class="tag">98% Mountain</div>
+            <aside class="info-panel">
+                <div class="card story-card">
+                    <p class="kicker">Inference console</p>
+                    <h2 id="stageTitle">Siap memulai</h2>
+                    <p id="status">Upload gambar dulu, lalu jalankan simulasi CNN untuk melihat alur kerjanya.</p>
+                    <p class="stage-copy" id="stageCopy">Output sekarang akan menyesuaikan karakter visual gambar yang diinput, bukan hasil tetap.</p>
+                    <div class="progress-track" aria-hidden="true">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <div class="prediction-card">
+                        <div class="prediction-label">Prediksi</div>
+                        <div class="prediction-value" id="predictionValue">-</div>
+                        <div class="confidence">
+                            <span id="confidenceValue">0%</span>
+                            <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill"></div></div>
+                        </div>
+                    </div>
                 </div>
-                <div class="label">Output: Object</div>
-            </div>
-        </div>
 
-        <div class="console">
-            <p id="status">Sistem siap. Klik "Analyze" untuk memulai proses konvolusi.</p>
-            <button id="actionBtn">Analyze Architecture</button>
-        </div>
-    </div>
+                <label class="upload-box" for="imageInput">
+                    <span class="upload-label">Upload citra</span>
+                    <span class="upload-hint">Pilih gambar agar prediksi didasarkan pada ciri visual input yang nyata.</span>
+                    <input id="imageInput" type="file" accept="image/*">
+                </label>
+
+                <button id="actionBtn" disabled>Jalankan CNN</button>
+            </aside>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
