@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNN Landscape Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CNN: Visual Architecture</h1>
+            <p>Simulasi bagaimana AI mengekstrak fitur dari gambar pemandangan secara hierarkis.</p>
+        </div>
+
+        <div class="vis-container">
+            <!-- Stage 1: Raw Input -->
+            <div class="node-group">
+                <div class="display-box" id="box-0"><span class="icon">🖼️</span></div>
+                <div class="label">Input Image</div>
+            </div>
+
+            <div class="path" id="path-0"></div>
+
+            <!-- Stage 2: Low-Level (Edges) -->
+            <div class="node-group">
+                <div class="display-box" id="box-1">
+                    <div class="pattern edges"></div>
+                </div>
+                <div class="label">Layer 1: Edges</div>
+            </div>
+
+            <div class="path" id="path-1"></div>
+
+            <!-- Stage 3: Mid-Level (Shapes) -->
+            <div class="node-group">
+                <div class="display-box" id="box-2">
+                    <div class="pattern shapes"></div>
+                </div>
+                <div class="label">Layer 2: Shapes</div>
+            </div>
+
+            <div class="path" id="path-2"></div>
+
+            <!-- Stage 4: High-Level (Object) -->
+            <div class="node-group">
+                <div class="display-box result" id="box-3">
+                    <div class="tag">98% Mountain</div>
+                </div>
+                <div class="label">Output: Object</div>
+            </div>
+        </div>
+
+        <div class="console">
+            <p id="status">Sistem siap. Klik "Analyze" untuk memulai proses konvolusi.</p>
+            <button id="actionBtn">Analyze Architecture</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
